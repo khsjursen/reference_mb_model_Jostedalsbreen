@@ -55,10 +55,10 @@ The `simulation\_data/JOB\_ref\_SMB/` folder holds the inputs for an historical 
 
 ## Running the model
 
-1. Create the Python environment from `environment.yml` and activate it:
+1. Create the Python environment from `environment_minimal.yml` and activate it:
 
 ```
-   conda env create -f environment.yml
+   conda env create -f environment_minimal.yml
    conda activate mb\_model
    ```
 

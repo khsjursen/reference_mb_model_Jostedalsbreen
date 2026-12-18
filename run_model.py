@@ -80,7 +80,7 @@ config_model = {# General setup:
                 #"use_temp_lr": False, # If True, use temperature lapse rate from temp_lapse_rates.txt, [C 100m-1] (negative upwards).
                 # Geometry settings:
                 "use_seNorge_dem": True, # If True, use seNorge DEM for model simulations. If False, use local DEM.
-                "use_kss_dem": False, # If True, use KSS DEM for model simulations.
+                "use_kss_dem": False, # Do not use. If True, use KSS DEM for model simulations.
                 "initialize_input_if_dem_missing": False, # If True, create missing DEM and mask inputs before simulation.
                 "buffer": 6000, # Buffer for initializing masks [m]
                 "update_glacier_mask": False, # Constant surface elevation, but update glacier mask from outlines. Set to false if reference smb simualtions.
@@ -164,11 +164,11 @@ dir_file_names = {# Glacier and catchment ids
                   # Store parameters from calibration (if optimize=True)
                   "filepath_parameters": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters_point/', # Filepath to store parameters from calibration
                   # Distributed precipitation bias correction grids (based on calibrated parameters from Sjursen et al. 2024 and used for ref smb simulations)
-                  "filename_prec_grid_global": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'pcorr_new_per_glacier_distributed_1km_P&T_no_propagation.nc',
-                  "filename_temp_grid_global": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'tcorr_new_per_glacier_distributed_1km_P&T_no_propagation.nc',
+                  "filename_prec_grid_global": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'pcorr_new_per_glacier_distributed_1km_P&T.nc',
+                  "filename_temp_grid_global": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'tcorr_new_per_glacier_distributed_1km_P&T.nc',
                   # Distributed precipitation bias correction grids for 2000s when parameter_adjust is enabled (only tested, not used for final ref smb simulations)
-                  "filename_prec_grid": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'pcorr_new_per_glacier_distributed_1km_P&T_no_propagation.nc',
-                  "filename_temp_grid": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'tcorr_new_per_glacier_distributed_1km_P&T_no_propagation.nc',
+                  "filename_prec_grid": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'pcorr_new_per_glacier_distributed_1km_P&T.nc',
+                  "filename_temp_grid": config_model['filepath_simulation_files'] + config_model['simulation_name'] + '/parameters/' + 'tcorr_new_per_glacier_distributed_1km_P&T.nc',
                   # Calibration data (not used)
                   "filepath_obs": config_model['filepath_data'] + 'observations/', # Filepath to files with observations of mass balance and discharge
                   "filename_obs": 'massbalance_gw_JOB.csv',
