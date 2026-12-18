@@ -1,0 +1,27 @@
+# Slim environment for reference_mb_model_Jostedalsbreen.
+# Only packages the code imports (plus netcdf4, which xarray uses to read files).
+# Versions are left free, except for a few upper limits that keep functions
+# the code still uses:
+#   shapely < 2      -> shapely.ops.cascaded_union
+#   scipy < 1.14     -> scipy.interpolate.interp2d
+#   xarray < 2023.04 -> xarray.open_rasterio (grid_reproject_utm33_32.py)
+#   pandas < 2, numpy < 2 -> versions those older libraries were built for
+name: mb_model_mini
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy<2
+  - pandas<2
+  - scipy<1.14
+  - xarray<2023.04
+  - netcdf4
+  - numba
+  - numexpr
+  - scikit-learn
+  - rasterio
+  - pyproj
+  - shapely<2
+  - geopandas
+  - xarray-spatial
+  - matplotlib-base
